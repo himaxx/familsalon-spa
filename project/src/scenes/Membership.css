@@ -1,0 +1,177 @@
+.membership-section {
+    padding: var(--section-padding) 0;
+    min-height: 100vh;
+    background-color: var(--color-obsidian);
+    display: flex;
+    align-items: center;
+}
+
+.membership-header {
+    text-align: center;
+    margin-bottom: clamp(3rem, 10vw, 5rem);
+    padding: 0 var(--spacing-container);
+}
+
+.membership-header h2 {
+    margin-bottom: 1rem;
+    font-size: var(--fs-h2);
+}
+
+.membership-header p {
+    color: var(--color-ivory);
+    opacity: 0.7;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: stretch;
+    padding: 0 var(--spacing-container);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+.pricing-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--overlay-light);
+    border-radius: var(--radius-card);
+    padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2rem);
+    position: relative;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.pricing-card.recommended {
+    border-color: var(--color-gold-start);
+    box-shadow: 0 0 30px var(--overlay-gold-weak);
+    z-index: 2;
+}
+
+@media (min-width: 1024px) {
+    .pricing-card.recommended {
+        transform: scale(1.05);
+    }
+}
+
+@media (hover: hover) {
+    .pricing-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--color-gold-start);
+    }
+
+    .pricing-card.recommended:hover {
+        transform: translateY(-10px) scale(1.05);
+    }
+}
+
+.badge-recommended {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--color-gold-start), var(--color-gold-end));
+    color: var(--color-obsidian);
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.tier-name {
+    color: var(--color-ivory);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.tier-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    color: var(--color-gold-start);
+    margin-bottom: 2.5rem;
+}
+
+.currency {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.amount {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 4rem);
+    line-height: 1;
+}
+
+.period {
+    color: var(--color-ivory);
+    opacity: 0.5;
+    margin-left: 0.5rem;
+}
+
+.tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+    flex-grow: 1;
+}
+
+.tier-features li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(246, 241, 232, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.feature-icon {
+    color: var(--color-gold-start);
+    flex-shrink: 0;
+}
+
+.btn-join {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--color-gold-start);
+    border-radius: var(--radius-pill);
+    color: var(--color-gold-start);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    min-height: 48px;
+    /* Touch target */
+    background: transparent;
+}
+
+.pricing-card.recommended .btn-join {
+    background: var(--color-gold-start);
+    color: var(--color-obsidian);
+}
+
+@media (hover: hover) {
+    .btn-join:hover {
+        background: var(--color-gold-start);
+        color: var(--color-obsidian);
+    }
+}

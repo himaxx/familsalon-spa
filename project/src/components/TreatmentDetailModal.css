@@ -1,0 +1,495 @@
+/* ==========================================
+   TREATMENT DETAIL MODAL - IMMERSIVE EXPERIENCE
+   ========================================== */
+
+.treatment-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(20px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 2rem);
+    overflow-y: auto;
+}
+
+/* Ambient Background Effects */
+.modal-ambient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.modal-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: float 20s ease-in-out infinite;
+}
+
+.modal-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--color-gold-start), transparent);
+    top: -10%;
+    right: -10%;
+    animation-delay: 0s;
+}
+
+.modal-orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--color-gold-end), transparent);
+    bottom: -15%;
+    left: -15%;
+    animation-delay: 5s;
+}
+
+/* Modal Content Container */
+.treatment-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(231, 199, 122, 0.2);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(231, 199, 122, 0.1);
+}
+
+/* Close Button */
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(231, 199, 122, 0.3);
+    color: var(--color-gold-start);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: var(--color-gold-start);
+    color: var(--color-obsidian);
+    border-color: var(--color-gold-start);
+}
+
+/* Hero Section */
+.modal-hero {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+
+.modal-hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.3) 0%,
+            rgba(18, 18, 18, 0.8) 70%,
+            rgba(18, 18, 18, 0.95) 100%);
+}
+
+.modal-hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+/* Category Badge */
+.modal-category-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(231, 199, 122, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(231, 199, 122, 0.3);
+    border-radius: 50px;
+    color: var(--color-gold-start);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+
+/* Modal Title */
+.modal-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--color-ivory);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+}
+
+.modal-description {
+    font-size: 1.1rem;
+    color: rgba(246, 241, 232, 0.8);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+/* Meta Information */
+.modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.modal-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-ivory);
+    font-size: 1rem;
+}
+
+.modal-meta-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(231, 199, 122, 0.3);
+}
+
+.modal-price {
+    color: var(--color-gold-start);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Modal Body - Scrollable Content */
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Custom Scrollbar */
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: rgba(231, 199, 122, 0.3);
+    border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(231, 199, 122, 0.5);
+}
+
+/* Detail Sections */
+.detail-section {
+    position: relative;
+    padding-left: 3.5rem;
+}
+
+.section-icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(231, 199, 122, 0.1);
+    border: 1px solid rgba(231, 199, 122, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gold-start);
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-gold-start);
+    margin-bottom: 1.25rem;
+}
+
+/* Detail Lists */
+.detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.detail-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: rgba(246, 241, 232, 0.85);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.list-bullet {
+    color: var(--color-gold-start);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+}
+
+/* Process Steps */
+.process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.process-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(231, 199, 122, 0.05);
+    border: 1px solid rgba(231, 199, 122, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.process-step:hover {
+    background: rgba(231, 199, 122, 0.1);
+    border-color: rgba(231, 199, 122, 0.2);
+    transform: translateX(5px);
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-gold-start);
+    color: var(--color-obsidian);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.step-text {
+    color: rgba(246, 241, 232, 0.85);
+    line-height: 1.5;
+}
+
+/* Ideal For Tags */
+.ideal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.ideal-tag {
+    padding: 0.6rem 1.2rem;
+    background: rgba(231, 199, 122, 0.1);
+    border: 1px solid rgba(231, 199, 122, 0.2);
+    border-radius: 50px;
+    color: var(--color-ivory);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.ideal-tag:hover {
+    background: rgba(231, 199, 122, 0.15);
+    border-color: var(--color-gold-start);
+}
+
+/* Modal Footer - Sticky CTA */
+.modal-footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background: rgba(18, 18, 18, 0.98);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(231, 199, 122, 0.2);
+}
+
+.footer-price {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.price-label {
+    font-size: 0.8rem;
+    color: rgba(246, 241, 232, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.price-value {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-gold-start);
+}
+
+.modal-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: var(--color-gold-start);
+    color: var(--color-obsidian);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(231, 199, 122, 0.3);
+}
+
+.modal-cta:hover {
+    box-shadow: 0 6px 30px rgba(231, 199, 122, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .treatment-modal-overlay {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .treatment-modal-content {
+        max-height: 95vh;
+        border-radius: 24px 24px 0 0;
+        max-width: 100%;
+    }
+
+    .modal-hero {
+        height: 280px;
+    }
+
+    .modal-hero-content {
+        padding: 1.5rem;
+    }
+
+    .modal-title {
+        font-size: 1.75rem;
+    }
+
+    .modal-description {
+        font-size: 1rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+
+    .detail-section {
+        padding-left: 0;
+        padding-top: 3.5rem;
+    }
+
+    .section-icon {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 1.25rem;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+    }
+
+    .footer-price {
+        align-items: center;
+        text-align: center;
+    }
+
+    .modal-cta {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}

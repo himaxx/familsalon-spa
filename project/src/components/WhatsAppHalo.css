@@ -1,0 +1,100 @@
+.whatsapp-halo {
+    position: fixed;
+    bottom: clamp(1.5rem, 5vw, 2.5rem);
+    right: clamp(1.5rem, 5vw, 2.5rem);
+    z-index: var(--z-nav);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(56px, 10vw, 70px);
+    height: clamp(56px, 10vw, 70px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    min-width: 44px;
+    /* Touch target always */
+    min-height: 44px;
+}
+
+.halo-icon {
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.halo-icon svg {
+    width: clamp(28px, 5vw, 36px);
+    height: clamp(28px, 5vw, 36px);
+}
+
+.halo-rings {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.halo-rings::before,
+.halo-rings::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(37, 211, 102, 0.5);
+    animation: pulse-ring 2s infinite cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.halo-rings::after {
+    animation-delay: 0.5s;
+}
+
+.halo-tooltip {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .halo-tooltip {
+        display: block;
+        position: absolute;
+        right: 120%;
+        background: var(--glass-bg);
+        backdrop-filter: blur(8px);
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--glass-border);
+        color: var(--color-ivory);
+        font-size: 0.875rem;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+
+    .whatsapp-halo:hover .halo-tooltip {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}

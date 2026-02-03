@@ -1,0 +1,119 @@
+.nav-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(140px, 22vw, 200px);
+    z-index: var(--z-nav);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0 var(--spacing-container);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* Alignment will be handled by Framer Motion 'x' */
+    position: relative;
+    height: 100%;
+}
+
+.nav-center-logo {
+    position: absolute;
+    top: 50%;
+    height: 80%;
+    /* Slightly smaller base height to avoid cropping */
+    width: auto;
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
+    transform-origin: center center;
+    /* Initial center origin */
+    z-index: 1001;
+    /* Ensure visibility */
+}
+
+.nav-orb {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(50px, 7vw, 60px);
+    height: clamp(50px, 7vw, 60px);
+    background: var(--color-gold-start);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px var(--overlay-gold-strong);
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+/* Ensure touch target is at least 44px */
+@media (pointer: coarse) {
+    .nav-orb {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+.nav-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: var(--z-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* Align sidebar to the right */
+}
+
+@media (min-width: 640px) {
+    .nav-overlay {
+        width: 400px;
+    }
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 3vh, 2rem);
+    text-align: right;
+    align-items: flex-end;
+    width: 100%;
+    padding: 2rem;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-size: var(--fs-nav);
+    color: var(--color-ivory);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+    display: block;
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--color-gold-start);
+    transform: translateY(-5px);
+}
+
+@media (min-width: 1024px) {
+    .nav-link {
+        letter-spacing: 0.1em;
+    }
+}
